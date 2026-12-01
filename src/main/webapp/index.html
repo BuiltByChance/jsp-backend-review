@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>JSP 复习实验</title>
+  <style>
+    body { max-width: 44rem; margin: 3rem auto; padding: 0 1.5rem; color: #233247;
+      font-family: Inter, "Microsoft YaHei", sans-serif; line-height: 1.65; }
+    h1, h2 { line-height: 1.3; }
+    h2 { font-size: 1.12rem; border-bottom: 1px solid #d4dcdf; padding-bottom: .4rem; }
+    a { color: #125875; text-underline-offset: .18em; }
+    li { margin: .35rem 0; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>JSP 复习实验</h1>
+    <p>打开实验前，先预测响应正文、状态码或作用域。每章都有可对照的预期结果。<a href="https://github.com/BuiltByChance/jsp-backend-review#readme">阅读中文笔记</a></p>
+    <h2>页面怎样执行</h2>
+    <ul>
+      <li><a href="mechanics/lifecycle.jsp">连续请求同一个 JSP</a></li>
+      <li><a href="mechanics/objects.jsp">观察 JSP 隐式对象</a></li>
+      <li><a href="mechanics/include.jsp">比较静态与动态包含</a></li>
+      <li><a href="mechanics/forward.jsp">跟踪服务端转发</a></li>
+      <li><a href="mechanics/bean.jsp">查看 JavaBean 标准动作</a></li>
+    </ul>
+    <h2>页面怎样读模型</h2>
+    <ul>
+      <li><a href="views/scope?remember=yes">查找四个作用域中的同名属性</a></li>
+      <li><a href="views/el?sku=WEB&amp;sku=APP">比较请求参数与订单模型</a></li>
+      <li><a href="views/tags?note=A%26B">渲染订单明细与备注</a> · <a href="views/tags?empty=yes">切换为空订单</a></li>
+      <li><a href="tags/elapsed.jspx">用 Java 标签和 EL 函数显示耗时</a></li>
+    </ul>
+    <h2>沿 HTTP 请求排查问题</h2>
+    <ul>
+      <li><a href="mvc/note">预览或保存交接备注</a></li>
+      <li><a href="mvc/report.jsp">读取报表</a> · <a href="mvc/report.jsp?mode=demo">触发演示用 500</a></li>
+      <li><a href="mvc/retired">观察已停用入口的 410</a></li>
+    </ul>
+  </main>
+</body>
+</html>

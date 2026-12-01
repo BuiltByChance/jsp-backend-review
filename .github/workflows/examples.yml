@@ -1,0 +1,31 @@
+name: JSP examples
+on: [push, pull_request, workflow_dispatch]
+
+permissions:
+  contents: read
+
+jobs:
+  tomcat:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: maven
+      - name: Build WAR and install Tomcat
+        run: mvn --batch-mode --no-transfer-progress clean package cargo:install
+      - name: Run examples on Tomcat
+        run: |
+          mvn --batch-mode --no-transfer-progress cargo:run > "$RUNNER_TEMP/tomcat.log" 2>&1 &
+          curl --fail --silent --show-error --output /dev/null \
+            --retry 60 --retry-all-errors --retry-delay 1 --max-time 5 \
+            http://127.0.0.1:8080/jsp-review/
+          python3 checks/verify.py http://127.0.0.1:8080/jsp-review
+      - name: Show container log on failure
+        if: failure()
+        run: tail -n 150 "$RUNNER_TEMP/tomcat.log" || true

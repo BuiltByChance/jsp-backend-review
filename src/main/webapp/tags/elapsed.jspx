@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jsp:root xmlns:jsp="http://java.sun.com/JSP/Page"
+          xmlns:c="jakarta.tags.core" xmlns:job="urn:study:jobs" version="3.1">
+  <jsp:directive.page contentType="text/plain; charset=UTF-8" session="false"/>
+  <jsp:output omit-xml-declaration="yes"/>
+  <c:set var="seconds" value="${param.sample eq 'short' ? 7 : 125}"/>
+  <jsp:text>handler=</jsp:text><job:elapsed seconds="${seconds}"/>
+  <jsp:text>&#10;function=${job:format(seconds)}&#10;</jsp:text>
+</jsp:root>
