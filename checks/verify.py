@@ -39,7 +39,7 @@ def verify(base):
                 if snippet not in body:
                     raise AssertionError(f"{method} {path}: missing {snippet!r}\n{body[:900]}")
             count += 1
-            print(f"  {response.status}  {method:4} {path}", flush=True)
+            print(f"  {response.status}  {method:4} {path or '/'}", flush=True)
             return response.headers, body
 
     check("", "JSP 复习实验")
@@ -47,6 +47,9 @@ def verify(base):
                            ("MVC 与错误处理", mvc)]:
         print(title)
         chapter.run(check)
+    print("新客户端访问已有会话的回执地址")
+    cookies.clear()
+    check("mvc/receipt", "尚未保存", "已结束")
     print("Java 标签与 EL 函数")
     check("tags/elapsed.jspx", "handler=2:05", "function=2:05")
     check("tags/elapsed.jspx?sample=short", "handler=0:07", "function=0:07")
